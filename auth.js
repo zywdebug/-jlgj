@@ -6,7 +6,7 @@
  */
 (function () {
   var AUTH_CONFIG = {
-    password: "1225",
+    password: "xxthclwy",
     storageKey: "ct_unlocked"
   };
   var FLAG = "1";
