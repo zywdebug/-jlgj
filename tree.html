@@ -57,6 +57,116 @@
         pointer-events: none;
         user-select: none;
         -webkit-user-select: none;
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.65s ease, visibility 0s linear 0s;
+      }
+      #ct-dedication.ct-hidden {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+      }
+
+      /* ===== 星星开关按钮 ===== */
+      #ct-star-toggle {
+        position: fixed;
+        z-index: 6;
+        left: clamp(20px, 3.6vw, 58px);
+        top: calc(55% - 118px);
+        width: 48px;
+        height: 48px;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255, 217, 138, 0.42);
+        border-radius: 50%;
+        background: radial-gradient(circle at 50% 36%, rgba(255, 228, 160, 0.22), rgba(7, 11, 24, 0.72) 72%);
+        color: #ffd98a;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        box-shadow:
+          0 0 0 1px rgba(255, 217, 138, 0.08),
+          0 0 24px rgba(255, 190, 90, 0.25),
+          inset 0 0 16px rgba(255, 217, 138, 0.16);
+        transition:
+          transform 0.35s cubic-bezier(0.3, 1.4, 0.4, 1),
+          box-shadow 0.35s ease,
+          border-color 0.35s ease,
+          background 0.35s ease;
+      }
+      #ct-star-toggle::before {
+        content: "";
+        position: absolute;
+        inset: -7px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 217, 138, 0.22);
+        pointer-events: none;
+        animation: ctStarHalo 3.6s ease-in-out infinite;
+      }
+      #ct-star-toggle:hover {
+        transform: translateY(-1px) scale(1.07);
+        border-color: rgba(255, 230, 175, 0.72);
+        box-shadow:
+          0 0 0 1px rgba(255, 217, 138, 0.14),
+          0 0 34px rgba(255, 200, 105, 0.5),
+          inset 0 0 20px rgba(255, 217, 138, 0.24);
+      }
+      #ct-star-toggle:active { transform: scale(0.96); }
+      #ct-star-toggle:focus-visible {
+        outline: 2px solid rgba(255, 217, 138, 0.75);
+        outline-offset: 3px;
+      }
+      #ct-star-toggle.is-active {
+        border-color: rgba(255, 230, 175, 0.78);
+        background: radial-gradient(circle at 50% 36%, rgba(255, 236, 180, 0.34), rgba(20, 14, 4, 0.68) 72%);
+        box-shadow:
+          0 0 0 1px rgba(255, 217, 138, 0.18),
+          0 0 34px rgba(255, 200, 105, 0.5),
+          inset 0 0 20px rgba(255, 217, 138, 0.26);
+      }
+      #ct-star-toggle .ct-star-toggle__icon {
+        width: 26px;
+        height: 26px;
+        display: block;
+        filter:
+          drop-shadow(0 0 6px rgba(255, 205, 110, 0.75))
+          drop-shadow(0 0 14px rgba(255, 180, 70, 0.45));
+        transition: filter 0.35s ease;
+      }
+      #ct-star-toggle.is-spinning { animation: ctStarFlash 0.7s ease; }
+      #ct-star-toggle.is-spinning .ct-star-toggle__icon {
+        animation: ctStarSpin 0.7s cubic-bezier(0.34, 0.9, 0.3, 1);
+      }
+      @keyframes ctStarHalo {
+        0%, 100% { transform: scale(0.92); opacity: 0.4; }
+        50% { transform: scale(1.06); opacity: 0.9; }
+      }
+      @keyframes ctStarFlash {
+        0% {
+          box-shadow:
+            0 0 0 1px rgba(255, 217, 138, 0.1),
+            0 0 20px rgba(255, 190, 90, 0.25),
+            inset 0 0 16px rgba(255, 217, 138, 0.16);
+        }
+        42% {
+          box-shadow:
+            0 0 0 2px rgba(255, 226, 165, 0.35),
+            0 0 46px rgba(255, 210, 120, 0.8),
+            0 0 80px rgba(255, 190, 90, 0.35),
+            inset 0 0 24px rgba(255, 230, 170, 0.45);
+        }
+        100% {
+          box-shadow:
+            0 0 0 1px rgba(255, 217, 138, 0.1),
+            0 0 20px rgba(255, 190, 90, 0.25),
+            inset 0 0 16px rgba(255, 217, 138, 0.16);
+        }
+      }
+      @keyframes ctStarSpin {
+        0% { transform: rotate(0deg) scale(1); }
+        45% { transform: rotate(190deg) scale(1.2); }
+        100% { transform: rotate(360deg) scale(1); }
       }
       #ct-dedication .ct-dedication__eyebrow {
         font-family: 'Playfair Display', 'Noto Serif SC', serif;
@@ -127,6 +237,16 @@
         #ct-dedication .ct-dedication__eyebrow { font-size: 9px; letter-spacing: 0.36em; }
         #ct-dedication .ct-dedication__line { width: min(150px, 72%); }
         #ct-dedication .ct-dedication__sub { display: none; }
+        #ct-star-toggle {
+          left: max(14px, env(safe-area-inset-left));
+          top: auto;
+          bottom: calc(170px + env(safe-area-inset-bottom));
+          width: 44px;
+          height: 44px;
+          background: radial-gradient(circle at 50% 36%, rgba(255, 228, 160, 0.26), rgba(7, 11, 24, 0.82) 72%);
+          border-color: rgba(255, 217, 138, 0.55);
+        }
+        #ct-star-toggle .ct-star-toggle__icon { width: 22px; height: 22px; }
       }
       @media (orientation: landscape) and (max-height: 520px) {
         #ct-dedication {
@@ -144,9 +264,20 @@
         #ct-dedication .ct-dedication__eyebrow { font-size: 8px; }
         #ct-dedication .ct-dedication__line,
         #ct-dedication .ct-dedication__sub { display: none; }
+        #ct-star-toggle {
+          left: max(16px, env(safe-area-inset-left));
+          top: auto;
+          bottom: calc(84px + env(safe-area-inset-bottom));
+          width: 42px;
+          height: 42px;
+        }
+        #ct-star-toggle .ct-star-toggle__icon { width: 21px; height: 21px; }
       }
       @media (prefers-reduced-motion: reduce) {
         #ct-dedication .ct-dedication__text { animation: none; }
+        #ct-star-toggle::before { animation: none; }
+        #ct-star-toggle.is-spinning,
+        #ct-star-toggle.is-spinning .ct-star-toggle__icon { animation: none; }
       }
     </style>
     <script type="module" crossorigin src="./assets/index-CZPyPNXc.js"></script>
@@ -154,11 +285,72 @@
   </head>
   <body>
     <div id="root"></div>
-    <aside id="ct-dedication" role="note" aria-label="张娇圣诞节快乐">
+    <button
+      id="ct-star-toggle"
+      class="ct-star-toggle"
+      type="button"
+      aria-controls="ct-dedication"
+      aria-expanded="false"
+      aria-label="显示圣诞祝福"
+      title="显示圣诞祝福"
+    >
+      <svg class="ct-star-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <radialGradient id="ctStarFill" cx="46%" cy="36%" r="66%">
+            <stop offset="0%" stop-color="#fffdf2"></stop>
+            <stop offset="42%" stop-color="#ffe7a8"></stop>
+            <stop offset="76%" stop-color="#ffc95f"></stop>
+            <stop offset="100%" stop-color="#e6a23a"></stop>
+          </radialGradient>
+        </defs>
+        <path
+          d="M12 2.4l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.42l-5.88 3.09 1.12-6.55L2.48 9.32l6.58-.96z"
+          fill="url(#ctStarFill)"
+          stroke="rgba(255,248,224,.9)"
+          stroke-width=".6"
+          stroke-linejoin="round"
+        ></path>
+      </svg>
+    </button>
+    <aside id="ct-dedication" class="ct-hidden" role="note" aria-label="张娇圣诞节快乐" aria-hidden="true">
       <span class="ct-dedication__eyebrow">MERRY CHRISTMAS</span>
       <span class="ct-dedication__text">张娇圣诞节快乐</span>
       <span class="ct-dedication__line" aria-hidden="true"></span>
-      <span class="ct-dedication__sub">愿今夜的星光，落在你身旁</span>
+      <span class="ct-dedication__sub">愿你有强大的肠胃，愿你随时入睡</span>
     </aside>
+    <script>
+      (function () {
+        var star = document.getElementById('ct-star-toggle');
+        var dedication = document.getElementById('ct-dedication');
+        if (!star || !dedication) return;
+        var spinTimer = 0;
+
+        function syncStar(visible) {
+          var label = visible ? '隐藏圣诞祝福' : '显示圣诞祝福';
+          star.setAttribute('aria-expanded', String(visible));
+          star.setAttribute('aria-label', label);
+          star.setAttribute('title', label);
+          star.classList.toggle('is-active', visible);
+        }
+
+        star.addEventListener('click', function () {
+          var willShow = dedication.classList.contains('ct-hidden');
+          dedication.classList.toggle('ct-hidden', !willShow);
+          dedication.setAttribute('aria-hidden', String(!willShow));
+          syncStar(willShow);
+
+          // 点击时星星轻微旋转并闪烁
+          star.classList.remove('is-spinning');
+          void star.offsetWidth;
+          star.classList.add('is-spinning');
+          window.clearTimeout(spinTimer);
+          spinTimer = window.setTimeout(function () {
+            star.classList.remove('is-spinning');
+          }, 760);
+        });
+
+        syncStar(false);
+      })();
+    </script>
   </body>
 </html>
