@@ -2,42 +2,407 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>璀璨圣诞树 · Merry Christmas</title>
-    <!-- Tailwind CSS is bundled locally via @tailwindcss/vite; MediaPipe scripts load on-demand -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070b18" />
+    <title>张娇的圣诞夜 · 请输入密码</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Noto+Serif+SC:wght@400;600;700&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
+      :root {
+        --gold: #ffd98a;
+        --gold-light: #fff3cf;
+        --gold-deep: #e0a84a;
+        --bg: #070b18;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
       body {
         margin: 0;
-        overflow: hidden;
-        background-color: #070b18;
+        overflow-x: hidden;
+        overflow-y: auto;
+        color: #fff;
+        background:
+          radial-gradient(ellipse 70% 55% at 50% 8%, rgba(255, 210, 130, 0.13), transparent 62%),
+          radial-gradient(ellipse 60% 50% at 12% 88%, rgba(58, 92, 158, 0.16), transparent 70%),
+          radial-gradient(ellipse 55% 45% at 92% 82%, rgba(150, 52, 66, 0.12), transparent 70%),
+          var(--bg);
         font-family: 'Noto Serif SC', 'Playfair Display', serif;
       }
-      canvas {
-        touch-action: none;
+      .gate {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 24px max(20px, env(safe-area-inset-left)) 32px max(20px, env(safe-area-inset-right));
       }
-      .font-display {
-        font-family: 'Playfair Display', 'Noto Serif SC', serif;
+      .gate__stars {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.75;
+        background-image:
+          radial-gradient(1.4px 1.4px at 12% 18%, rgba(255, 255, 255, 0.85), transparent 60%),
+          radial-gradient(1.1px 1.1px at 72% 9%, rgba(255, 236, 190, 0.8), transparent 60%),
+          radial-gradient(1.6px 1.6px at 88% 36%, rgba(255, 255, 255, 0.6), transparent 60%),
+          radial-gradient(1px 1px at 32% 44%, rgba(255, 255, 255, 0.7), transparent 60%),
+          radial-gradient(1.2px 1.2px at 8% 72%, rgba(255, 225, 170, 0.65), transparent 60%),
+          radial-gradient(1.5px 1.5px at 94% 78%, rgba(255, 255, 255, 0.55), transparent 60%),
+          radial-gradient(1px 1px at 58% 88%, rgba(255, 255, 255, 0.6), transparent 60%),
+          radial-gradient(1.3px 1.3px at 42% 6%, rgba(255, 255, 255, 0.7), transparent 60%),
+          radial-gradient(1px 1px at 22% 92%, rgba(255, 255, 255, 0.45), transparent 60%),
+          radial-gradient(1.2px 1.2px at 64% 62%, rgba(255, 240, 205, 0.5), transparent 60%);
+        animation: gateTwinkle 6s ease-in-out infinite;
       }
-      .custom-scrollbar::-webkit-scrollbar { width: 4px; }
-      .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
-      .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,217,138,0.35); border-radius: 2px; }
-      @keyframes shimmer {
+      @keyframes gateTwinkle {
         0%, 100% { opacity: 0.55; }
-        50% { opacity: 1; }
+        50% { opacity: 0.9; }
       }
-      .shimmer { animation: shimmer 3s ease-in-out infinite; }
-      @keyframes snowfall-gradient {
-        0% { background-position: 0% 0%; }
-        100% { background-position: 0% 200%; }
+      .gate__glow {
+        position: absolute;
+        width: min(72vw, 620px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(circle, rgba(255, 205, 120, 0.12) 0%, rgba(255, 190, 90, 0.05) 42%, transparent 68%);
+        filter: blur(6px);
+        animation: gateGlow 7s ease-in-out infinite;
+      }
+      @keyframes gateGlow {
+        0%, 100% { transform: scale(0.96); opacity: 0.75; }
+        50% { transform: scale(1.04); opacity: 1; }
+      }
+      .card {
+        position: relative;
+        z-index: 2;
+        width: min(100%, 424px);
+        padding: clamp(30px, 5vh, 44px) clamp(24px, 5vw, 40px) clamp(26px, 4.4vh, 36px);
+        border: 1px solid rgba(255, 217, 138, 0.26);
+        border-radius: 26px;
+        background: linear-gradient(165deg, rgba(18, 25, 48, 0.9), rgba(8, 12, 26, 0.92));
+        box-shadow:
+          0 28px 80px rgba(0, 0, 0, 0.65),
+          0 0 46px rgba(255, 196, 100, 0.08),
+          inset 0 1px 0 rgba(255, 240, 205, 0.14);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        animation: gateEnter 0.9s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(150deg, rgba(255, 236, 190, 0.5), transparent 34%, transparent 66%, rgba(255, 217, 138, 0.3));
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+      @keyframes gateEnter {
+        from { opacity: 0; transform: translateY(22px) scale(0.98); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .card.is-shaking { animation: gateShake 0.42s ease; }
+      @keyframes gateShake {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-7px); }
+        40% { transform: translateX(6px); }
+        60% { transform: translateX(-4px); }
+        80% { transform: translateX(3px); }
+      }
+      .card__ornament {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 54px;
+        height: 54px;
+        margin: 0 auto 16px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 217, 138, 0.4);
+        background: radial-gradient(circle at 50% 32%, rgba(255, 217, 138, 0.2), rgba(255, 217, 138, 0.04) 70%);
+        box-shadow: 0 0 24px rgba(255, 200, 110, 0.22), inset 0 0 14px rgba(255, 217, 138, 0.12);
+        color: var(--gold);
+      }
+      .card__ornament svg { width: 24px; height: 24px; }
+      .card__eyebrow {
+        margin: 0 0 10px;
+        text-align: center;
+        font-size: 11px;
+        letter-spacing: 0.34em;
+        color: rgba(255, 225, 168, 0.7);
+      }
+      .card__title {
+        margin: 0;
+        text-align: center;
+        font-family: 'Playfair Display', 'Noto Serif SC', serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: clamp(30px, 6.4vw, 40px);
+        letter-spacing: -0.01em;
+        background: linear-gradient(100deg, #fff6dd 5%, #ffe4a3 38%, #ffcf76 58%, #fff0c4 92%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 14px rgba(255, 198, 105, 0.35));
+      }
+      .card__sub {
+        margin: 10px auto 0;
+        max-width: 300px;
+        text-align: center;
+        font-size: 12.5px;
+        line-height: 1.85;
+        letter-spacing: 0.1em;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .gate__form { margin-top: clamp(22px, 3.4vh, 30px); }
+      .field { display: block; }
+      .field__label {
+        display: block;
+        margin-bottom: 9px;
+        font-size: 11px;
+        letter-spacing: 0.28em;
+        color: rgba(255, 217, 138, 0.72);
+      }
+      .field__box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 52px;
+        padding: 0 6px 0 15px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.04);
+        transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      }
+      .field__box.is-invalid { border-color: rgba(255, 110, 118, 0.65); box-shadow: 0 0 0 3px rgba(255, 89, 100, 0.1); }
+      .field__box:focus-within {
+        border-color: rgba(255, 217, 138, 0.68);
+        background: rgba(255, 217, 138, 0.05);
+        box-shadow: 0 0 0 3px rgba(255, 217, 138, 0.1), 0 0 22px rgba(255, 200, 110, 0.08);
+      }
+      .field__icon { flex: none; color: rgba(255, 217, 138, 0.65); display: flex; }
+      .field__icon svg { width: 17px; height: 17px; }
+      .field__input {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        border: 0;
+        outline: none;
+        background: transparent;
+        color: #fff7e6;
+        font-family: inherit;
+        font-size: 16px;
+        letter-spacing: 0.24em;
+      }
+      .field__input::placeholder { color: rgba(255, 255, 255, 0.26); letter-spacing: 0.18em; }
+      .field__toggle {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.4);
+        cursor: pointer;
+        transition: color 0.2s ease, background 0.2s ease;
+      }
+      .field__toggle:hover { color: var(--gold); background: rgba(255, 217, 138, 0.08); }
+      .field__toggle svg { width: 17px; height: 17px; }
+      .gate__error {
+        min-height: 20px;
+        margin: 10px 2px 0;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        color: #ff98a0;
+        opacity: 0;
+        transform: translateY(-3px);
+        transition: opacity 0.24s ease, transform 0.24s ease;
+      }
+      .gate__error.is-visible { opacity: 1; transform: translateY(0); }
+      .gate__button {
+        position: relative;
+        width: 100%;
+        height: 52px;
+        margin-top: 4px;
+        border: 0;
+        border-radius: 14px;
+        overflow: hidden;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.3em;
+        text-indent: 0.3em;
+        color: #241804;
+        background: linear-gradient(100deg, #ffe8ae 0%, #ffd784 28%, #f3b955 62%, #ffe4a2 100%);
+        background-size: 180% 100%;
+        box-shadow: 0 12px 30px rgba(255, 184, 80, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        animation: gateButtonShine 6s linear infinite;
+      }
+      .gate__button:hover { filter: brightness(1.05); box-shadow: 0 14px 36px rgba(255, 184, 80, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+      .gate__button:active { transform: translateY(1px) scale(0.995); }
+      .gate__button:disabled { cursor: default; filter: saturate(0.85); opacity: 0.88; }
+      @keyframes gateButtonShine {
+        0% { background-position: 0% 50%; }
+        100% { background-position: 180% 50%; }
+      }
+      .card__hint {
+        margin: 18px 0 0;
+        text-align: center;
+        font-size: 10.5px;
+        letter-spacing: 0.14em;
+        color: rgba(255, 255, 255, 0.28);
+      }
+      .card__hint.is-unlocked { color: rgba(255, 217, 138, 0.62); }
+      @media (max-height: 620px) {
+        .card__ornament { display: none; }
+        .card__sub { display: none; }
+        .gate__form { margin-top: 16px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .gate__stars, .gate__glow, .card, .gate__button { animation: none; }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-CZPyPNXc.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BeE7YxDE.css">
   </head>
   <body>
-    <div id="root"></div>
+    <main class="gate">
+      <div class="gate__glow" aria-hidden="true"></div>
+      <div class="gate__stars" aria-hidden="true"></div>
+
+      <section class="card" id="gate-card" aria-labelledby="gate-title">
+        <div class="card__ornament" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4.5" y="10" width="15" height="10" rx="2.4"></rect>
+            <path d="M8 10V7.4a4 4 0 0 1 8 0V10"></path>
+            <circle cx="12" cy="15" r="1.34" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </div>
+        <p class="card__eyebrow">致 张娇 · 专属圣诞夜</p>
+        <h1 class="card__title" id="gate-title">Merry Christmas</h1>
+        <p class="card__sub">星光已就位，输入密码，开启今夜的璀璨圣诞树</p>
+
+        <form class="gate__form" id="gate-form" novalidate>
+          <label class="field" for="gate-password">
+            <span class="field__label">访问密码</span>
+            <span class="field__box" id="gate-field">
+              <span class="field__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="10.5" width="14" height="9" rx="2"></rect>
+                  <path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"></path>
+                </svg>
+              </span>
+              <input
+                class="field__input"
+                id="gate-password"
+                name="password"
+                type="password"
+                placeholder="请输入专属密码"
+                autocomplete="current-password"
+                spellcheck="false"
+                autocapitalize="off"
+                required
+              />
+              <button class="field__toggle" id="gate-toggle" type="button" aria-label="显示密码">
+                <svg id="gate-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"></path>
+                  <circle cx="12" cy="12" r="2.9"></circle>
+                </svg>
+              </button>
+            </span>
+          </label>
+          <p class="gate__error" id="gate-error" role="alert" aria-live="polite"></p>
+          <button class="gate__button" id="gate-submit" type="submit">开启圣诞夜</button>
+        </form>
+        <p class="card__hint" id="gate-hint">密码统一配置在 auth.js 中，可随时修改</p>
+      </section>
+    </main>
+
+    <script src="./auth.js"></script>
+    <script>
+      (function () {
+        var form = document.getElementById('gate-form');
+        var card = document.getElementById('gate-card');
+        var input = document.getElementById('gate-password');
+        var field = document.getElementById('gate-field');
+        var error = document.getElementById('gate-error');
+        var submit = document.getElementById('gate-submit');
+        var toggle = document.getElementById('gate-toggle');
+        var hint = document.getElementById('gate-hint');
+        var authed = window.ChristmasAuth && window.ChristmasAuth.isAuthed();
+
+        if (authed) {
+          submit.textContent = '继续进入圣诞夜';
+          hint.textContent = '当前窗口已解锁，可直接进入';
+          hint.classList.add('is-unlocked');
+        }
+
+        function clearError() {
+          error.textContent = '';
+          error.classList.remove('is-visible');
+          field.classList.remove('is-invalid');
+        }
+
+        function showError(message) {
+          error.textContent = message;
+          error.classList.add('is-visible');
+          field.classList.add('is-invalid');
+          card.classList.remove('is-shaking');
+          void card.offsetWidth;
+          card.classList.add('is-shaking');
+          input.focus();
+          input.select();
+        }
+
+        input.addEventListener('input', clearError);
+
+        toggle.addEventListener('click', function () {
+          var visible = input.type === 'password';
+          input.type = visible ? 'text' : 'password';
+          toggle.setAttribute('aria-label', visible ? '隐藏密码' : '显示密码');
+          document.getElementById('gate-eye').innerHTML = visible
+            ? '<path d="M3 3l18 18"></path><path d="M10.6 6.1A9.9 9.9 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3.2 3.8"></path><path d="M6.4 7.6A16.6 16.6 0 0 0 2.5 12S6 18 12 18a9.6 9.6 0 0 0 4.1-.9"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path>'
+            : '<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="2.9"></circle>';
+          input.focus();
+        });
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (!window.ChristmasAuth) {
+            showError('密码配置加载失败，请刷新页面重试');
+            return;
+          }
+          var value = input.value;
+          if (!value.trim()) {
+            showError('请输入密码后再进入');
+            return;
+          }
+          if (!window.ChristmasAuth.check(value)) {
+            showError('密码不正确，请再试一次');
+            input.value = '';
+            return;
+          }
+          clearError();
+          window.ChristmasAuth.unlock();
+          submit.disabled = true;
+          submit.textContent = '正在点亮…';
+          hint.textContent = '今夜星光，为你而亮';
+          hint.classList.add('is-unlocked');
+          window.setTimeout(function () {
+            window.location.href = './tree.html';
+          }, 420);
+        });
+
+        if (window.matchMedia('(min-width: 768px)').matches) input.focus();
+      })();
+    </script>
   </body>
 </html>
