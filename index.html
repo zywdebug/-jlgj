@@ -382,7 +382,8 @@
           window.ChristmasAuth.unlock();
           submit.disabled = true;
           window.setTimeout(function () {
-            window.location.href = './tree.html';
+            // 保留 ?name= 等参数，确保专属链接进入主页后仍显示专属祝福
+            window.location.href = './tree.html' + (window.location.search || '');
           }, 420);
         });
 

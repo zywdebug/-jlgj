@@ -13,7 +13,7 @@
     <script>
       // 未通过密码页验证时，直接回到密码首页
       if (!window.ChristmasAuth || !window.ChristmasAuth.isAuthed()) {
-        window.location.replace('./index.html');
+        window.location.replace('./index.html' + (window.location.search || ''));
       }
     </script>
     <style>
@@ -320,6 +320,18 @@
     </aside>
     <script>
       (function () {
+        // 专属祝福：?name=张娇 → 张娇圣诞节快乐；其他链接保持默认
+        try {
+          var p = new URLSearchParams(window.location.search);
+          var nm = (p.get('name') || '').trim();
+          if (nm) {
+            var main = document.querySelector('.ct-dedication__text');
+            var aside = document.getElementById('ct-dedication');
+            if (main) main.textContent = nm + '圣诞节快乐';
+            if (aside) aside.setAttribute('aria-label', nm + '圣诞节快乐');
+          }
+        } catch (e) {}
+
         var star = document.getElementById('ct-star-toggle');
         var dedication = document.getElementById('ct-dedication');
         if (!star || !dedication) return;
